@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>✨ Cloud Computing Notes ✨ Lectures 6–10</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#f6c9de;
+    --pink-deep:#e8789f;
+    --purple:#c9aee6;
+    --purple-deep:#8a5cc4;
+    --sage:#b7d4ab;
+    --sage-deep:#6f9c60;
+    --coral:#f5aca3;
+    --coral-deep:#e0665a;
+    --gold:#f2d17a;
+    --gold-deep:#dba428;
+    --cream:#fff8f1;
+    --lavender-bg:#faf3fb;
+    --ink:#4a3b53;
+    --ink-soft:#7a687f;
+    --shadow: 0 8px 24px rgba(138,92,196,0.15);
+  }
+ 
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+ 
+  body{
+    margin:0;
+    font-family:'Quicksand', sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 10% 5%, #fff0f6 0%, transparent 40%),
+      radial-gradient(circle at 90% 10%, #f3e9ff 0%, transparent 45%),
+      radial-gradient(circle at 50% 90%, #eefaf0 0%, transparent 45%),
+      var(--lavender-bg);
+    overflow-x:hidden;
+    position:relative;
+  }
+ 
+  h1,h2,h3,h4{font-family:'Fredoka', sans-serif; margin:0; font-weight:600;}
+  code, .mono{font-family:'Space Mono', monospace;}
+ 
+  /* ============ SPARKLE / FLOATING DECOR LAYER ============ */
+  .decor-layer{position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden;}
+  .sparkle{position:absolute; width:6px; height:6px; background:var(--gold); border-radius:50%;
+    box-shadow:0 0 8px 2px rgba(242,209,122,0.9);
+    animation: twinkle 3s ease-in-out infinite;}
+  @keyframes twinkle{0%,100%{opacity:.15; transform:scale(.6);} 50%{opacity:1; transform:scale(1.2);}}
+ 
+  .floatie{position:absolute; opacity:0.55; animation: drift 14s ease-in-out infinite;}
+  @keyframes drift{
+    0%{transform:translate(0,0) rotate(0deg);}
+    50%{transform:translate(12px,-22px) rotate(12deg);}
+    100%{transform:translate(0,0) rotate(0deg);}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .sparkle, .floatie{animation:none;}
+    html{scroll-behavior:auto;}
+  }
+ 
+  /* ============ NAV ============ */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    display:flex; align-items:center; gap:8px; flex-wrap:wrap;
+    padding:12px 20px;
+    background:linear-gradient(90deg, var(--pink), var(--purple) 40%, var(--sage) 70%, var(--gold));
+    box-shadow:0 4px 18px rgba(138,92,196,0.25);
+  }
+  .topnav a{
+    color:#fff; text-decoration:none; font-family:'Fredoka',sans-serif; font-weight:600;
+    font-size:.92rem; padding:7px 14px; border-radius:999px;
+    background:rgba(255,255,255,0.18); border:1px solid rgba(255,255,255,0.4);
+    transition:.2s;
+    text-shadow:0 1px 2px rgba(0,0,0,0.15);
+  }
+  .topnav a:hover{background:rgba(255,255,255,0.4); transform:translateY(-2px);}
+  .topnav .brand{margin-right:auto; color:#fff; font-family:'Fredoka'; font-weight:700; font-size:1.1rem; display:flex; align-items:center; gap:6px; text-shadow:0 1px 3px rgba(0,0,0,0.2);}
+ 
+  /* ============ HERO ============ */
+  .hero{
+    position:relative; z-index:1;
+    text-align:center; padding:70px 20px 50px;
+  }
+  .hero .badge{
+    display:inline-block; padding:6px 18px; border-radius:999px; margin-bottom:18px;
+    background:linear-gradient(90deg, var(--gold), var(--coral));
+    color:#fff; font-family:'Fredoka'; font-weight:600; font-size:.85rem; letter-spacing:.05em;
+    box-shadow:var(--shadow);
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 5vw, 3.6rem);
+    background:linear-gradient(90deg, var(--purple-deep), var(--pink-deep) 40%, var(--coral-deep) 70%, var(--gold-deep));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    line-height:1.15; margin-bottom:14px;
+  }
+  .hero p{color:var(--ink-soft); font-size:1.1rem; max-width:640px; margin:0 auto;}
+  .hero .stickers{margin-top:24px; display:flex; justify-content:center; gap:14px; flex-wrap:wrap;}
+  .sticker{
+    font-family:'Fredoka'; font-weight:600; font-size:.85rem; padding:8px 16px; border-radius:16px;
+    box-shadow:var(--shadow); color:#fff;
+  }
+  .sticker.c1{background:var(--purple-deep);}
+  .sticker.c2{background:var(--sage-deep);}
+  .sticker.c3{background:var(--pink-deep);}
+  .sticker.c4{background:var(--coral-deep);}
+  .sticker.c5{background:var(--gold-deep);}
+ 
+  /* ============ LAYOUT ============ */
+  main{position:relative; z-index:1; max-width:1080px; margin:0 auto; padding:0 20px 100px;}
+ 
+  .lecture{margin-top:60px; scroll-margin-top:80px;}
+  .lecture-banner{
+    border-radius:22px; padding:26px 30px; margin-bottom:26px;
+    box-shadow:var(--shadow); position:relative; overflow:hidden;
+    color:#fff;
+  }
+  .lecture-banner::after{
+    content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px;
+    background:rgba(255,255,255,0.18); border-radius:50%;
+  }
+  .lecture-banner .num{
+    font-family:'Space Mono'; font-size:.8rem; letter-spacing:.1em; opacity:.9;
+    text-transform:uppercase;
+  }
+  .lecture-banner h2{font-size:2rem; margin-top:4px;}
+  .lecture-banner p{margin-top:8px; opacity:.95; max-width:640px;}
+ 
+  .lec6 .lecture-banner{background:linear-gradient(120deg, var(--purple-deep), var(--purple));}
+  .lec7 .lecture-banner{background:linear-gradient(120deg, var(--sage-deep), var(--sage));}
+  .lec8 .lecture-banner{background:linear-gradient(120deg, var(--pink-deep), var(--pink));}
+  .lec9 .lecture-banner{background:linear-gradient(120deg, var(--coral-deep), var(--coral));}
+  .lec10 .lecture-banner{background:linear-gradient(120deg, var(--gold-deep), var(--gold));}
+ 
+  .card{
+    background:#fff; border-radius:18px; padding:22px 24px; margin-bottom:22px;
+    box-shadow:0 4px 16px rgba(138,92,196,0.10);
+    border:1px solid rgba(138,92,196,0.08);
+  }
+  .card h3{font-size:1.3rem; margin-bottom:10px; display:flex; align-items:center; gap:8px;}
+  .card h4{font-size:1.05rem; margin:16px 0 8px; color:var(--purple-deep);}
+  .card p, .card li{line-height:1.65; font-size:.98rem;}
+  .card ul{margin:8px 0; padding-left:20px;}
+ 
+  .lec6 .card h3{color:var(--purple-deep);}
+  .lec7 .card h3{color:var(--sage-deep);}
+  .lec8 .card h3{color:var(--pink-deep);}
+  .lec9 .card h3{color:var(--coral-deep);}
+  .lec10 .card h3{color:var(--gold-deep);}
+ 
+  /* acronym term chip */
+  .term{
+    display:inline-flex; flex-direction:column; align-items:flex-start;
+    background:var(--cream); border:1px dashed var(--purple); border-radius:10px;
+    padding:3px 10px; margin:2px 2px; font-size:.85rem; vertical-align:middle;
+  }
+  .term b{font-family:'Space Mono'; font-size:.85rem; color:var(--purple-deep);}
+  .term span{font-size:.72rem; color:var(--ink-soft);}
+ 
+  .callout{
+    border-radius:14px; padding:14px 18px; margin:14px 0; font-size:.92rem;
+    background:linear-gradient(120deg, #fff9ec, #fff4de); border:1px solid var(--gold);
+  }
+  .callout b{color:var(--gold-deep);}
+ 
+  /* ============ DIAGRAM COMPONENTS ============ */
+  .diagram{
+    background:var(--lavender-bg); border-radius:16px; padding:22px; margin:16px 0;
+    border:2px dashed rgba(138,92,196,0.25);
+  }
+  .diagram .caption{text-align:center; font-size:.8rem; color:var(--ink-soft); margin-top:10px; font-style:italic;}
+  .flow-row{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap; margin:10px 0;}
+  .flow-col{display:flex; flex-direction:column; align-items:center; gap:6px;}
+  .box{
+    padding:12px 16px; border-radius:12px; font-family:'Fredoka'; font-weight:600; font-size:.88rem;
+    text-align:center; color:#fff; min-width:100px; box-shadow:0 3px 10px rgba(0,0,0,0.12);
+    position:relative;
+  }
+  .box small{display:block; font-family:'Quicksand'; font-weight:500; font-size:.72rem; opacity:.9; margin-top:2px;}
+  .box.purple{background:var(--purple-deep);}
+  .box.pink{background:var(--pink-deep);}
+  .box.sage{background:var(--sage-deep);}
+  .box.coral{background:var(--coral-deep);}
+  .box.gold{background:var(--gold-deep);}
+  .box.outline{background:#fff; color:var(--ink); border:2px solid var(--purple-deep);}
+  .box.outline.sage{border-color:var(--sage-deep); color:var(--sage-deep); background:#fff;}
+  .box.outline.pink{border-color:var(--pink-deep); color:var(--pink-deep); background:#fff;}
+  .box.outline.gold{border-color:var(--gold-deep); color:var(--gold-deep); background:#fff;}
+  .box.outline.coral{border-color:var(--coral-deep); color:var(--coral-deep); background:#fff;}
+ 
+  .arrow{font-size:1.5rem; color:var(--purple-deep); font-weight:700;}
+  .arrow-label{display:flex; flex-direction:column; align-items:center; font-size:.72rem; color:var(--ink-soft); margin:0 2px;}
+  .arrow-label .arrow{margin:2px 0;}
+ 
+  .nested{border:2px dashed var(--purple-deep); border-radius:16px; padding:16px; margin:10px 0;}
+  .nested .label{font-family:'Fredoka'; font-weight:600; font-size:.78rem; color:var(--purple-deep);
+    background:#fff; display:inline-block; padding:2px 10px; border-radius:8px; margin-bottom:8px;}
+  .nested.sub{border-color:var(--sage-deep);}
+  .nested.sub .label{color:var(--sage-deep);}
+  .nested.pub{border-color:var(--gold-deep);}
+  .nested.pub .label{color:var(--gold-deep);}
+  .nested.priv{border-color:var(--coral-deep);}
+  .nested.priv .label{color:var(--coral-deep);}
+ 
+  table.pretty{width:100%; border-collapse:collapse; margin:12px 0; font-size:.85rem;}
+  table.pretty th{background:var(--purple-deep); color:#fff; padding:8px 10px; text-align:left; font-family:'Fredoka';}
+  table.pretty td{padding:8px 10px; border-bottom:1px solid #eee;}
+  table.pretty tr:nth-child(even){background:#faf6ff;}
+ 
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:16px;}
+  @media (max-width:720px){.grid2{grid-template-columns:1fr;}}
+ 
+  .tag{display:inline-block; padding:3px 10px; border-radius:8px; font-size:.75rem; font-family:'Fredoka'; font-weight:600; color:#fff; margin-right:4px;}
+ 
+  footer{
+    text-align:center; padding:40px 20px; color:var(--ink-soft); font-size:.85rem; position:relative; z-index:1;
+  }
+ 
+  /* toc pill */
+  .toc-inline{display:flex; flex-wrap:wrap; gap:8px; margin:14px 0 24px;}
+  .toc-inline a{
+    font-size:.8rem; font-family:'Fredoka'; font-weight:600; text-decoration:none; color:var(--purple-deep);
+    background:#fff; border:1px solid var(--purple); padding:5px 12px; border-radius:999px;
+  }
+</style>
+</head>
+<body>
+ 
+<div class="decor-layer" id="decorLayer"></div>
+ 
+<nav class="topnav">
+  <span class="brand">✨ Cloud Notes</span>
+  <a href="#lec6">💌 Lec 6</a>
+  <a href="#lec7">📊 Lec 7</a>
+  <a href="#lec8">🌸 Lec 8</a>
+  <a href="#lec9">💎 Lec 9</a>
+  <a href="#lec10">🦋 Lec 10</a>
+</nav>
+ 
+<header class="hero">
+  <span class="badge">a beginner-friendly, illustrated guide</span>
+  <h1>Cloud Computing Notes</h1>
+  <p>Everything from messaging queues to butterflies-in-your-VPC networking — explained with pictures first, words second. Every acronym gets unpacked the first time you meet it. 🌷</p>
+  <div class="stickers">
+    <span class="sticker c1">💌 Messaging</span>
+    <span class="sticker c2">📊 CloudWatch</span>
+    <span class="sticker c3">🌸 Caching</span>
+    <span class="sticker c4">💎 Design Patterns</span>
+    <span class="sticker c5">🦋 Networking</span>
+  </div>
+</header>
+ 
+<main>
+ 
+<!-- ======================================================= -->
+<!-- LECTURE 6 — MESSAGING SERVICES -->
+<!-- ======================================================= -->
+<section class="lecture lec6" id="lec6">
+  <div class="lecture-banner">
+    <div class="num">Lecture 6</div>
+    <h2>💌 Messaging Services — talking without waiting</h2>
+    <p>How separate pieces of an app (microservices) send information to each other without sitting around waiting for a reply — using AWS <span class="term"><b>SQS</b><span>Simple Queue Service</span></span> and <span class="term"><b>SNS</b><span>Simple Notification Service</span></span>.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🐌 Synchronous vs 🚀 Asynchronous</h3>
+    <p>A <span class="term"><b>microservice</b><span>one small independent program that does one job</span></span> can be a Lambda function, an EC2 program, or a big-data job. When Service 1 needs Service 2 to do something, there are two styles of "talking":</p>
+    <div class="diagram">
+      <div class="grid2">
+        <div>
+          <div class="flow-col">
+            <div class="box outline">Lambda 1</div>
+            <div class="arrow-label"><span>sends input, WAITS</span><span class="arrow">⇄</span></div>
+            <div class="box purple">Lambda 2<small>does the work</small></div>
+          </div>
+          <p class="caption">Synchronous — the caller is stuck waiting for the response</p>
+        </div>
+        <div>
+          <div class="flow-col">
+            <div class="box outline">Lambda 1</div>
+            <div class="arrow">↓ drops a message</div>
+            <div class="box gold">📬 Queue</div>
+            <div class="arrow">↓ picked up later</div>
+            <div class="box purple">Lambda 2</div>
+          </div>
+          <p class="caption">Asynchronous — Lambda 1 drops the request and immediately moves on</p>
+        </div>
+      </div>
+    </div>
+    <p><b>Why bother with async?</b></p>
+    <ul>
+      <li><b>Don't waste time waiting</b>: if Lambda 1 doesn't actually need the answer right away, waiting burns CPU time (and money).</li>
+      <li><b>The callee might be busy</b>: Lambda has a concurrency limit (default 1000 simultaneous copies). If it's maxed out, a direct synchronous call just fails.</li>
+    </ul>
+    <p>Instead of talking directly, Lambda 1 can drop its request into temporary storage. But S3 or DynamoDB are built for data that sticks around a while — not for messages that live for milliseconds. That's exactly the job of a <b>messaging service</b>: SQS and SNS.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📬 SQS <span class="term"><b>SQS</b><span>Simple Queue Service</span></span></h3>
+    <p>A queue is like a mailbox that holds messages until someone comes to read them. A producer <code>send_message()</code>s, and a consumer <code>receive_message()</code>s later, on its own schedule.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">Producer<small>send_message()</small></div>
+        <div class="arrow">→</div>
+        <div class="box gold">SQS Queue</div>
+        <div class="arrow">→</div>
+        <div class="box outline">Consumer<small>receive_message()</small></div>
+      </div>
+      <p class="caption">Why does receive return an array? Because the consumer polls whenever it happens to run — several messages may have piled up since the last check.</p>
+    </div>
+ 
+    <h4>👻 Visibility Timeout — the "invisible while being worked on" rule</h4>
+    <p>Reading a message does <b>not</b> delete it! If it did, and your consumer crashed mid-processing, the message would vanish forever. Instead:</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box sage">Stored<small>waiting in queue</small></div>
+        <div class="arrow-label"><span>a consumer reads it</span><span class="arrow">→</span></div>
+        <div class="box coral">In-flight<small>invisible to others</small></div>
+        <div class="arrow-label"><span>processed OK</span><span class="arrow">→</span></div>
+        <div class="box purple">Deleted ✅</div>
+      </div>
+      <div class="flow-row">
+        <div style="width:100%"></div>
+      </div>
+      <div class="flow-row">
+        <span class="tag" style="background:var(--coral-deep)">In-flight</span>
+        <span class="arrow-label"><span>visibility timeout expires,<br>consumer never deleted it</span><span class="arrow">→</span></span>
+        <span class="tag" style="background:var(--sage-deep)">back to Stored (retry!)</span>
+      </div>
+      <p class="caption">This guarantees only one consumer processes a message at a time, and nothing gets silently lost.</p>
+    </div>
+    <p>Every message has a <b>receive counter</b> that increments each time it goes in-flight. That counter powers the DLQ feature below.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>☠️ DLQ — Dead Letter Queue</h3>
+    <p><span class="term"><b>DLQ</b><span>Dead Letter Queue</span></span>: a safety net queue for messages that keep failing. If a message is malformed (say it's missing a required field), the consumer crashes every time it's retried — forever, wasting resources. Instead of deleting it (we might want it for debugging) or looping forever, SQS can automatically move it to a DLQ after a "max receives" threshold.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box gold">Main Queue</div>
+        <div class="arrow-label"><span>fails 5x (configurable)</span><span class="arrow">→</span></div>
+        <div class="box coral">💀 DLQ<small>for manual inspection</small></div>
+      </div>
+      <p class="caption">From the DLQ you can purge bad messages, or fix your code and "redrive" good ones back to the main queue.</p>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🔁 Long Polling vs Short Polling</h3>
+    <p>SQS is really a distributed system spread across many internal servers. A plain (short) poll only checks a few of those servers at random — fast, but you might get unlucky and see zero messages even though some exist.</p>
+    <div class="diagram">
+      <div class="grid2">
+        <div class="flow-col">
+          <div class="box outline pink">Short Polling</div>
+          <p class="caption">Checks a few servers instantly. Fast, but can miss messages sitting on unchecked servers.</p>
+        </div>
+        <div class="flow-col">
+          <div class="box outline sage">Long Polling<small>WaitTimeSeconds</small></div>
+          <p class="caption">Waits up to N seconds, giving SQS time to check everywhere. Almost always the better choice — except for real-time needs like stock prices.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🔢 Standard vs FIFO Queues</h3>
+    <table class="pretty">
+      <tr><th>Standard Queue</th><th><span class="term"><b>FIFO</b><span>First In, First Out</span></span> Queue</th></tr>
+      <tr><td>Higher performance, higher throughput</td><td>Lower performance</td></tr>
+      <tr><td>Messages can arrive out of order</td><td>Strict ordering guaranteed</td></tr>
+      <tr><td>A message might be delivered more than once</td><td>Exactly-once delivery</td></tr>
+    </table>
+    <p>Most apps can tolerate duplicates/out-of-order messages (add a unique ID for dedup, or a timestamp for ordering). Use FIFO only when your app truly can't handle that.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📣 SNS <span class="term"><b>SNS</b><span>Simple Notification Service</span></span> — instant broadcast</h3>
+    <p>SQS requires the consumer to poll — never truly "instant." SNS instead <b>pushes</b> messages the moment they arrive, to potentially <b>many</b> subscribers at once (1-to-many / "fan-out").</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">Lambda 1<small>publisher</small></div>
+        <div class="arrow">publish →</div>
+        <div class="box coral">📣 SNS Topic</div>
+        <div class="flow-col">
+          <div class="arrow">→ push</div>
+          <div class="box purple">Subscriber A</div>
+        </div>
+        <div class="flow-col">
+          <div class="arrow">→ push</div>
+          <div class="box purple">Subscriber B</div>
+        </div>
+      </div>
+    </div>
+    <table class="pretty">
+      <tr><th>SQS</th><th>SNS</th></tr>
+      <tr><td>Stores unlimited messages durably</td><td>Stores nothing — forwards instantly, lost if a subscriber fails</td></tr>
+      <tr><td>Consumers poll/pull messages</td><td>Subscribers get pushed to</td></tr>
+      <tr><td>Usually one consumer per message</td><td>Usually many subscribers per topic</td></tr>
+    </table>
+    <div class="callout"><b>Rule of thumb:</b> need instant delivery or 1-to-many broadcast → SNS. Need durability, or the producer is faster than the consumer → SQS.</div>
+  </div>
+ 
+  <div class="card">
+    <h3>🌪️ Fanout Pattern — SNS + SQS together</h3>
+    <p>What if you want broadcast <em>and</em> durability? Subscribe several SQS queues to one SNS topic — each downstream microservice gets its own private, durable buffer.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">Producer</div>
+        <div class="arrow">→</div>
+        <div class="box coral">📣 Topic</div>
+      </div>
+      <div class="flow-row">
+        <div class="flow-col"><div class="arrow">↓</div><div class="box gold">Queue 1</div><div class="arrow">↓</div><div class="box purple">Service 1</div></div>
+        <div class="flow-col"><div class="arrow">↓</div><div class="box gold">Queue 2</div><div class="arrow">↓</div><div class="box purple">Service 2</div></div>
+        <div class="flow-col"><div class="arrow">↓</div><div class="box gold">Queue 3</div><div class="arrow">↓</div><div class="box purple">Service 3</div></div>
+      </div>
+      <p class="caption">This is a classic "loose coupling" building block, alongside load balancers, for microservice architectures.</p>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🌐 Event Notification vs Message Queue</h3>
+    <p>Some AWS services (like S3) can send events straight to a Lambda. So why add a queue in between?</p>
+    <ul>
+      <li><b>Reliability:</b> a queue keeps the message safe even if the Lambda fails to process it.</li>
+      <li><b>Scalability:</b> Lambda maxes out at 1000 concurrent runs; a queue can buffer a burst of events instead of losing them.</li>
+      <li><b>Decoupling:</b> swap in a backup consumer without reconfiguring the producer.</li>
+      <li><b>Fan-out control:</b> visibility timeout guarantees exactly one consumer handles each event, even with a pool of workers.</li>
+    </ul>
+    <div class="callout"><b>When to skip the queue:</b> when you need true real-time reaction (e.g. instantly responding to an S3 upload) — queues add polling delay.</div>
+  </div>
+</section>
+ 
+<!-- ======================================================= -->
+<!-- LECTURE 7 — CLOUDWATCH -->
+<!-- ======================================================= -->
+<section class="lecture lec7" id="lec7">
+  <div class="lecture-banner">
+    <div class="num">Lecture 7</div>
+    <h2>📊 CloudWatch — watching, measuring, and reacting</h2>
+    <p>AWS's built-in <b>logging</b>, <b>metrics</b>, and <b>alarm</b> service — the nervous system that lets your app notice problems and auto-scale itself.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📝 CloudWatch Logs</h3>
+    <p>Anytime code calls <code>print()</code>, that text becomes a <b>log event</b>.</p>
+    <div class="diagram">
+      <div class="nested">
+        <div class="label">Log Group <small>(one per application, e.g. one Lambda)</small></div>
+        <div class="nested sub">
+          <div class="label">Log Stream <small>(events grouped by time / instance)</small></div>
+          <p style="margin:4px 0; font-size:.85rem;">📄 log event · 📄 log event · 📄 log event …</p>
+        </div>
+      </div>
+      <p class="caption">Group → Stream → Event. Low-level services like S3/DynamoDB don't log by default — you'd need CloudTrail for that.</p>
+    </div>
+    <p>For debugging you can eyeball logs in the console; for real analytics you query them with <b>CloudWatch Logs Insights</b> — a small query language (<code>fields</code>, <code>filter</code>, <code>parse</code>, <code>stats</code>).</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📈 CloudWatch Metrics</h3>
+    <p>A metric is simply a series of <code>(timestamp, value)</code> pairs — e.g. tracking object size over time.</p>
+    <div class="grid2">
+      <div class="box outline sage" style="width:100%">Built-in metrics<small>auto-published by S3, EC2, Lambda, DynamoDB, SQS…</small></div>
+      <div class="box outline pink" style="width:100%">Custom metrics<small>you define, e.g. "invalid user name" error count</small></div>
+    </div>
+    <p style="margin-top:14px;">Metrics are organized hierarchically:</p>
+    <div class="diagram">
+      <div class="nested sub">
+        <div class="label">Namespace <small>~one per AWS service, e.g. AWS/DynamoDB</small></div>
+        <p style="font-size:.85rem;">Dimensions (extra metadata) split it further — e.g. filter by <code>TableName</code></p>
+      </div>
+    </div>
+    <h4>Two ways to create a custom metric</h4>
+    <ol>
+      <li>Call <code>boto3 put_metric_data()</code> directly — but this tangles your app logic with CloudWatch.</li>
+      <li><b>Metric filters:</b> just keep calling <code>print()</code>, and configure CloudWatch to scan your logs and turn matching lines into metrics automatically. This is the cleaner, more common approach.</li>
+    </ol>
+  </div>
+ 
+  <div class="card">
+    <h3>🚨 CloudWatch Alarms</h3>
+    <p>A metric alone is useless if nobody's watching it 24/7. An <b>alarm</b> triggers automatically when a metric crosses a threshold, then fires an action (notify someone, or auto-scale).</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">App calls print()</div>
+        <div class="arrow">→</div>
+        <div class="box sage">Log → Metric Filter</div>
+        <div class="arrow">→</div>
+        <div class="box gold">Metric</div>
+        <div class="arrow">→</div>
+        <div class="box coral">Alarm</div>
+        <div class="arrow">→</div>
+        <div class="box purple">Notify oncall / Auto-scale</div>
+      </div>
+      <p class="caption">This "logs → metrics → alarms" pipeline is the single most common CloudWatch pattern.</p>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>📐 Auto-scaling & Load Balancing</h3>
+    <p>The cloud's superpower is starting small and growing on demand — but something has to <em>notice</em> when to grow (or shrink). That's an alarm whose action is set to "auto-scale."</p>
+    <div class="grid2">
+      <div>
+        <h4>Compute (EC2)</h4>
+        <p>An Auto Scaling Group holds a pool of EC2s. A CloudWatch alarm on CPU/network usage triggers it to launch or terminate instances.</p>
+      </div>
+      <div>
+        <h4>Databases</h4>
+        <p>Storage auto-scales for free (S3 just grows). Only the <em>compute</em> layer above it scales:</p>
+        <ul>
+          <li><b>Vertical:</b> swap in a beefier machine (causes downtime)</li>
+          <li><b>Horizontal:</b> add more read-only replicas</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout">Anything that can auto-scale is called <b>elastic</b> — that's literally what the "E" in EC2 (Elastic Compute Cloud) and ElastiCache stands for. Serverless services are elastic by nature.</div>
+ 
+    <h4>⚖️ Load Balancer <span class="term"><b>ELB</b><span>Elastic Load Balancer</span></span></h4>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="box outline">User Requests</div>
+        <div class="arrow">↓</div>
+        <div class="box purple">Load Balancer</div>
+      </div>
+      <div class="flow-row" style="margin-top:8px;">
+        <div class="box outline sage">Server A</div>
+        <div class="box outline sage">Server B</div>
+        <div class="box outline sage">Server C</div>
+      </div>
+      <p class="caption">The LB collects health metrics from each server and routes more traffic to the least-busy, healthy ones. Push vs. pull metric-collection is a classic tradeoff — real systems mix both.</p>
+    </div>
+    <p>ELB constantly runs <b>health checks</b> (pings / HTTP requests expecting a 200 status). A failing instance gets swapped out by the Auto Scaling Group. Spreading servers across multiple Availability Zones + a load balancer in front = your app survives a whole zone going down.</p>
+  </div>
+</section>
+ 
+<!-- ======================================================= -->
+<!-- LECTURE 8 — CACHE SERVICES -->
+<!-- ======================================================= -->
+<section class="lecture lec8" id="lec8">
+  <div class="lecture-banner">
+    <div class="num">Lecture 8</div>
+    <h2>🌸 Cache Services — making reads fast</h2>
+    <p>Caching stores the result of a slow read in fast memory, so future reads skip the slow trip. Totally optional, purely for speed.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🐢 Without cache vs 🐇 With cache</h3>
+    <div class="diagram">
+      <div class="grid2">
+        <div class="flow-col">
+          <div class="box outline">Lambda</div>
+          <div class="arrow">long trip ↓↑</div>
+          <div class="box coral">DynamoDB</div>
+        </div>
+        <div class="flow-col">
+          <div class="box outline">Lambda</div>
+          <div class="arrow">quick ↕</div>
+          <div class="box gold">Cache</div>
+          <div class="arrow">(only sometimes)</div>
+          <div class="box coral">DynamoDB</div>
+        </div>
+      </div>
+    </div>
+    <p>Caching happens in two spots: <b>between user and app</b> (CDN), and <b>within the app</b> between servers and storage (side/storage caches).</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🌍 CDN — Content Delivery Network</h3>
+    <p><span class="term"><b>CDN</b><span>Content Delivery Network</span></span>. The slowness between a user and your app is usually the network distance. The fix: park a copy of popular static files (video, images) on a lighter server geographically <em>closer</em> to the user.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">👤 User</div>
+        <div class="arrow-label"><span>Cache Hit ✅<br>(content is there)</span><span class="arrow">→</span></div>
+        <div class="box pink">🌍 CloudFront (CDN edge)</div>
+      </div>
+      <div class="flow-row">
+        <span></span>
+        <div class="arrow-label"><span>Cache Miss ❌ → fetch from origin</span><span class="arrow">↓↑</span></div>
+      </div>
+      <div class="flow-row">
+        <div class="box coral">🪣 S3 (origin)</div>
+      </div>
+    </div>
+    <h4>⏳ TTL — Time To Live</h4>
+    <p><span class="term"><b>TTL</b><span>Time To Live</span></span> controls freshness. It's a tradeoff:</p>
+    <table class="pretty">
+      <tr><th>Small TTL</th><th>Large TTL</th></tr>
+      <tr><td>More cache misses → slower, but fresher data</td><td>Faster, but risk of stale (outdated) content</td></tr>
+    </table>
+    <p>For content that rarely changes (videos, images), a large TTL (hours) is fine. Another trick: give every updated file a brand-new name/ID, guaranteeing a cache miss for the new version.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>💾 Storage Caches — ElastiCache</h3>
+    <p>Between app servers and the database sits a cache built on <b>memory/RAM</b> (fast) instead of hard drive/SSD (slower). In AWS this service is <span class="term"><b>ElastiCache</b><span>manages in-memory caches, like RDS manages relational DBs</span></span>, with two flavors:</p>
+    <table class="pretty">
+      <tr><th>Memcached</th><th>Redis</th></tr>
+      <tr><td>Simple distributed in-memory hashmap</td><td>Full in-memory NoSQL database (supports indices etc.)</td></tr>
+      <tr><td>No replicas</td><td>0–5 replicas per shard, Multi-AZ, automatic failover</td></tr>
+    </table>
+ 
+    <h4>🧩 Sharding + 🪞 Replication</h4>
+    <p>One machine's RAM is limited, so a cache "cluster" spreads data across multiple nodes (<span class="term"><b>Sharding</b><span>splitting data across nodes by key range</span></span>). ElastiCache's client library has <b>Auto Discovery</b> — it asks a Cluster Configuration Endpoint which nodes exist, so your app never hardcodes routing logic.</p>
+    <p>Redis also supports <b>replication</b>: each shard = 1 primary + up to 5 replicas. If the primary dies, "Automatic Failover" promotes a replica. "Multi-AZ" spreads replicas across zones for higher availability.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">App (EC2)</div>
+        <div class="arrow">→</div>
+        <div class="nested" style="padding:10px;">
+          <div class="label">Shard 1</div>
+          <div class="flow-row"><span class="box purple" style="min-width:50px;">Primary</span><span class="box outline">Replica</span><span class="box outline">Replica</span></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="box coral">Database</div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🍬 Three Types of Cache</h3>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="flow-col">
+          <div class="box pink">Side Cache</div>
+          <p class="caption" style="max-width:160px;">Standalone (ElastiCache). App code must handle cache-miss and fill the cache itself.</p>
+        </div>
+        <div class="flow-col">
+          <div class="box gold">Transparent Cache</div>
+          <p class="caption" style="max-width:160px;">Built into the storage system (e.g. DAX for DynamoDB). App just uses normal API calls — cache is invisible.</p>
+        </div>
+        <div class="flow-col">
+          <div class="box sage">Local Cache</div>
+          <p class="caption" style="max-width:160px;">Lives on the same server as the app (e.g. EC2's local disk). Fast, but not shared across instances behind a load balancer.</p>
+        </div>
+      </div>
+    </div>
+    <p><span class="term"><b>DAX</b><span>DynamoDB Accelerator — the only transparent cache in AWS today</span></span>. All three types can be combined — using as much caching as available never hurts.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>✍️ Caching Strategies</h3>
+    <h4>Read path</h4>
+    <p><b>Cache-aside</b> is most common: the app itself loads data into the cache after a miss.</p>
+    <h4>Write path</h4>
+    <table class="pretty">
+      <tr><th>Strategy</th><th>Tradeoff</th><th>Best for</th></tr>
+      <tr><td>Write-through</td><td>Slower writes, freshest reads</td><td>Read-heavy, write-light apps</td></tr>
+      <tr><td>Write-around / lazy-loading</td><td>Write-once, read-rarely</td><td>IoT-style data</td></tr>
+      <tr><td>Write-back / write-behind</td><td>Fastest writes, less durable</td><td>Write-heavy apps that can tolerate data loss risk</td></tr>
+    </table>
+ 
+    <h4>🕰️ Cache invalidation & staleness</h4>
+    <p>Stale data can creep in even with write-through (no transaction spans both cache + DB writes, and DB-side TTL like DynamoDB TTL mutates data on its own). The main defenses: set a <b>TTL</b> on cache entries, and design your app to tolerate <em>some</em> staleness.</p>
+ 
+    <h4>🗑️ Eviction — LRU / LFU</h4>
+    <p>Cache memory is smaller than the full database, so something has to get kicked out when it's full:</p>
+    <ul>
+      <li><span class="term"><b>LRU</b><span>Least Recently Used</span></span> — evict what hasn't been touched in the longest time</li>
+      <li><span class="term"><b>LFU</b><span>Least Frequently Used</span></span> — evict what's accessed least often</li>
+    </ul>
+    <p>If eviction happens constantly, it's a signal to scale your cache cluster up or out.</p>
+  </div>
+</section>
+ 
+<!-- ======================================================= -->
+<!-- LECTURE 9 — CLOUD DESIGN PATTERNS -->
+<!-- ======================================================= -->
+<section class="lecture lec9" id="lec9">
+  <div class="lecture-banner">
+    <div class="num">Lecture 9</div>
+    <h2>💎 Cloud Design Patterns — battle-tested recipes</h2>
+    <p>Reusable solutions for the failures and chaos of distributed microservices: retries, circuit breakers, sidecars, outboxes, event sourcing, and sagas.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🔁 Retry with Backoff</h3>
+    <p>When microservice S1 calls S2 and gets an error, S1 usually retries automatically (unlike old-school apps that just crash and show the user an error).</p>
+    <table class="pretty">
+      <tr><th>Naive: constant interval</th><th>Better: exponential backoff</th></tr>
+      <tr><td>Simple, but hammers a service that's down for hours</td><td>Wait time doubles each retry; boto3 supports this out of the box</td></tr>
+    </table>
+    <p>Add <b>jitter</b> (a small random offset) so that many services retrying at once don't all hit S2 at the exact same instant.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>♻️ Idempotency</h3>
+    <p><span class="term"><b>Idempotent</b><span>same result no matter how many times it's done</span></span>. If S2 processes a request but the response back to S1 gets lost, S1 retries — sending a request S2 already handled. Fix: either S2 dedups incoming requests, or the operation itself is idempotent.</p>
+    <div class="diagram">
+      <div class="grid2">
+        <div class="box outline sage">"Set value to 6" <br><small>✅ idempotent — same result every time</small></div>
+        <div class="box outline coral">"Increment value by 1" <br><small>❌ not idempotent — result changes each retry</small></div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>⚡ Circuit Breaker</h3>
+    <p>Excessive retries waste resources, worsen an already-overloaded service, and can crash it again the moment it recovers (a flood of buffered retries all arriving at once). The Circuit Breaker pattern mimics an electrical breaker:</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box sage">Closed<small>traffic flows normally</small></div>
+        <div class="arrow-label"><span>too many failures</span><span class="arrow">→</span></div>
+        <div class="box coral">Open<small>fail fast — stop trying</small></div>
+        <div class="arrow-label"><span>reset timeout elapses</span><span class="arrow">→</span></div>
+        <div class="box gold">Half-Open<small>let a little traffic through</small></div>
+      </div>
+      <div class="flow-row">
+        <span style="font-size:.85rem; color:var(--ink-soft);">Half-Open → succeeds → back to <b>Closed</b> &nbsp;|&nbsp; Half-Open → fails again → back to <b>Open</b></span>
+      </div>
+    </div>
+    <p>In Python, the <code>pybreaker</code> library implements this as a simple decorator around any function that talks to another service.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🚗 Sidecar / Ambassador Pattern</h3>
+    <p>Writing retry logic and circuit breakers directly inside application code is now considered an anti-pattern in production. Instead, offload it into a separate <b>sidecar</b> container running alongside your main app in the same ECS cluster.</p>
+    <div class="diagram">
+      <div class="nested">
+        <div class="label">ECS Cluster</div>
+        <div class="flow-row">
+          <div class="box purple">Primary Container<small>your web service</small></div>
+          <div class="arrow-label"><span>policy request/response</span><span class="arrow">⇄</span></div>
+          <div class="box gold">Sidecar Container<small>retries, circuit breaking, auth policy</small></div>
+        </div>
+      </div>
+    </div>
+    <p>Benefit: the policy is shared across services even if they're written in different languages, and can be updated without redeploying the main app. Widely used for add-ons like monitoring too.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📤 Transactional Outbox</h3>
+    <p>The most important thing in most apps is the user's data — actions (like sending a notification) are secondary and should be <em>triggered by</em> that data being saved. Problem: what if the app crashes right after saving, before triggering the follow-up action?</p>
+    <p>Solution: alongside the main table, keep an <b>Outbox table</b>. Every write to the main table is done <b>transactionally</b> with a matching row in the outbox. A periodic poller reads the outbox, publishes each event to a queue, then deletes it.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">Order Service</div>
+        <div class="arrow">→</div>
+        <div class="nested" style="padding:10px;">
+          <div class="flow-row"><div class="box coral">Order Table</div><div class="box gold">Outbox Table</div></div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="box purple">Poller (Lambda)</div>
+        <div class="arrow">→</div>
+        <div class="box sage">SQS → Analytics Service</div>
+      </div>
+    </div>
+    <p><b>Two caveats:</b> the poller might crash after publishing but before deleting → duplicate events → consumers must dedup (at-least-once delivery). Also, some DBs offer built-in <span class="term"><b>CDC</b><span>Capture Data Changes</span></span> (e.g. DynamoDB Streams), removing the need for a poller entirely.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>📜 Event Sourcing</h3>
+    <p>Transactional Outbox keeps <em>two</em> tables (base + event log). Event Sourcing keeps <b>only</b> the event log — the current state (a <span class="term"><b>PIT table</b><span>Point-In-Time table</span></span>) is rebuilt by replaying events up to a given timestamp.</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">App</div>
+        <div class="arrow">store ops →</div>
+        <div class="box gold">Event Store</div>
+        <div class="arrow">consume →</div>
+        <div class="box purple">Consumer</div>
+        <div class="arrow">→</div>
+        <div class="box sage">Current State DB</div>
+      </div>
+    </div>
+    <p>Replaying on every read is too slow in practice, so Event Sourcing is usually paired with <span class="term"><b>CQRS</b><span>Command Query Responsibility Segregation</span></span>. Classic example: Google Docs — instead of one user's edit overwriting another's, every keystroke is an event, so "prepend S" and "append S" can both apply.</p>
+    <table class="pretty">
+      <tr><th>Transactional Outbox</th><th>Event Sourcing</th></tr>
+      <tr><td>Source of truth = the state/base table</td><td>Source of truth = the event log</td></tr>
+      <tr><td>Strong consistency on reads</td><td>Only eventual consistency</td></tr>
+      <tr><td>Dominant in industry (simpler to reason about)</td><td>Used in special apps (e.g. collaborative editors)</td></tr>
+    </table>
+  </div>
+ 
+  <div class="card">
+    <h3>🧵 Saga Pattern</h3>
+    <p>When one business action spans several microservices, each with its own database (e.g. an order: Sales → Stock → Financial → Delivery), how do you roll everything back together if one step fails? There's no single database transaction that spans all of them — that's the problem Saga solves.</p>
+ 
+    <h4>🎻 Saga Orchestration</h4>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box purple">Orchestrator<small>tracks global_txn_id + current_step</small></div>
+      </div>
+      <div class="flow-row">
+        <div class="box outline">Order</div><div class="arrow">→</div>
+        <div class="box outline">Inventory</div><div class="arrow">→</div>
+        <div class="box outline">Payment</div><div class="arrow">→</div>
+        <div class="box outline">Delivery</div>
+      </div>
+      <p class="caption">If Payment fails (card declined), the orchestrator commands Inventory and Order to run <b>compensating transactions</b> (release stock, cancel order).</p>
+    </div>
+    <table class="pretty">
+      <tr><th>✅ Pro</th><th>❌ Con</th></tr>
+      <tr><td>Easy to answer "where is order #101 right now?" — just ask the orchestrator</td><td>Orchestrator is a single point of failure / bottleneck</td></tr>
+    </table>
+    <p>AWS Step Functions is a serverless tool for building this kind of orchestrator (state machine).</p>
+ 
+    <h4>💃 Saga Choreography</h4>
+    <p>Same goal, no central orchestrator — services publish/subscribe events directly (via <b>EventBridge</b> or SNS).</p>
+    <div class="diagram">
+      <div class="flow-row">
+        <div class="box outline">Order Service</div>
+        <div class="arrow-label"><span>publishes</span><span class="arrow">→</span></div>
+        <div class="box gold">ORDER_CREATED</div>
+        <div class="arrow-label"><span>subscribes</span><span class="arrow">→</span></div>
+        <div class="box outline">Inventory Service</div>
+      </div>
+      <p class="caption">…and so on until Payment fails and publishes PAYMENT_FAILURE, which Inventory subscribes to in order to release the item.</p>
+    </div>
+    <div class="callout">In traditional monoliths, this "everyone talks to everyone" mesh is an anti-pattern (there's even a classic Mediator design pattern to avoid it). But in the cloud, avoiding a single point of failure and minimizing network hops makes <b>choreography the more common cloud choice</b>.</div>
+  </div>
+ 
+  <div class="card">
+    <h3>🪝 Worked Example: Designing a Webhook System</h3>
+    <p>A <b>webhook</b> lets an external app get notified the instant something happens (e.g. Facebook notifying your website about a new reply) — instead of your website wastefully polling Facebook over and over.</p>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="flow-row">
+          <div class="box outline">👤 Create Webhook</div><div class="arrow">→</div>
+          <div class="box purple">Load Balancer</div><div class="arrow">→</div>
+          <div class="box outline">Webhook App (EC2)</div><div class="arrow">→</div>
+          <div class="box coral">DynamoDB</div>
+        </div>
+        <div class="flow-row">
+          <div class="box outline">FB Backend</div><div class="arrow">SQS →</div>
+          <div class="box gold">Event-processing Lambda</div><div class="arrow">SQS →</div>
+          <div class="box sage">Notification-sending Lambda</div><div class="arrow">→</div>
+          <div class="box outline">🔔 Destination site</div>
+        </div>
+      </div>
+      <p class="caption">Splitting "process the event" and "send the notification" into two jobs means one can keep working even if the other temporarily fails, and each can scale independently.</p>
+    </div>
+    <p><b>Handling failed deliveries:</b> retry with exponential backoff (e.g. 2h, 8h, 24h, then give up after ~3 days), tracked in a retry table with a "next attempt" timestamp. <b>Performance:</b> cache the whole webhook table in memory (read-through for reads, write-through for writes) since it's small; batch-process multiple events of the same type together; add a rate limiter so you don't spam a destination URL.</p>
+  </div>
+</section>
+ 
+<!-- ======================================================= -->
+<!-- LECTURE 10 — NETWORKING -->
+<!-- ======================================================= -->
+<section class="lecture lec10" id="lec10">
+  <div class="lecture-banner">
+    <div class="num">Lecture 10</div>
+    <h2>🦋 Networking — how machines find each other</h2>
+    <p>IP addresses, routers, subnets, NAT, and the AWS VPC service that lets you build your own private network in the cloud.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🧱 Networking Layers (simplified)</h3>
+    <p>In theory there are 7 layers (<span class="term"><b>OSI model</b><span>Open Systems Interconnection model</span></span>), but for this course, think of just 3:</p>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="box purple">Application Layer<small>HTTP, SSH — "what" you're saying</small></div>
+        <div class="box gold">Network Layer<small>TCP/IP — "how" it gets delivered</small></div>
+        <div class="box outline">Physical Layer<small>WiFi, cable — ignored in this course</small></div>
+      </div>
+    </div>
+    <p>An HTTP request from your browser needs the Network layer underneath to actually reach the destination machine — that's our focus here.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🏷️ IP Addresses & Routing</h3>
+    <p><span class="term"><b>IP</b><span>Internet Protocol</span></span> gives every machine a unique ID like <code>168.182.27.9</code> — four numbers, each 0–255 (8 bits), so 32 bits total. Addresses are assigned manually or automatically by a <span class="term"><b>DHCP server</b><span>Dynamic Host Configuration Protocol — auto-assigns IPs</span></span> (an app running on your router).</p>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="flow-row">
+          <div class="box outline">laptop<small>192.168.10.2</small></div>
+          <div class="arrow">link0</div>
+          <div class="box purple">Router<small>192.168.10.1</small></div>
+          <div class="arrow">link1</div>
+          <div class="box outline">iPad<small>192.168.10.3</small></div>
+        </div>
+      </div>
+      <p class="caption">The router knows every device's IP and is directly connected to all of them — so it can forward packets correctly.</p>
+    </div>
+    <p>The router keeps two tables: the <b>DNS server</b> maps host names → IP addresses; the <b>routing table</b> maps IP addresses → the physical link to send packets down.</p>
+    <table class="pretty">
+      <tr><th>Host name</th><th>IP address</th></tr>
+      <tr><td>laptop</td><td>192.168.10.2</td></tr>
+      <tr><td>ipad</td><td>192.168.10.3</td></tr>
+    </table>
+  </div>
+ 
+  <div class="card">
+    <h3>🧩 Subnets & Subnet Masks</h3>
+    <p>A <b>subnet</b> is a group of devices sharing one router/leader — all their IPs follow the same pattern, like <code>192.168.10.X</code>. This is officially written as <code>192.168.10.X/24</code>.</p>
+    <div class="diagram">
+      <table class="pretty mono" style="font-size:.78rem;">
+        <tr><th>IP Address</th><th>Network bits</th><th>Host bits</th></tr>
+        <tr><td>192.168.1.10</td><td>11000000.10101000.00000001</td><td>.00001010</td></tr>
+        <tr><td>255.255.255.0 (mask)</td><td>11111111.11111111.11111111</td><td>.00000000</td></tr>
+      </table>
+      <p class="caption">/24 = the first 24 bits identify the subnet, the last 8 bits identify individual devices (256 max). Fewer subnet bits (e.g. /20) = more room for devices (4096 max).</p>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🌐 The Internet = subnets, connected</h3>
+    <p>The Internet is just many subnets linked by ISP routers. Since a 32-bit address only allows ~4.2 billion combinations (not nearly enough for every device on Earth), reused <b>private IP addresses</b> (like <code>192.168.x.x</code>) are free for anyone's subnet — it's fine for two different subnets to reuse the same private IP, the same way two different cities can each have their own "Main Street."</p>
+    <p>A router therefore needs <b>two</b> IPs: a private one (talking to its own subnet) and a public one (talking to the rest of the Internet), managed by its <span class="term"><b>IGW</b><span>Internet GateWay</span></span>.</p>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="nested priv">
+          <div class="label">Your home subnet</div>
+          <div class="flow-row"><div class="box outline">laptop 192.168.10.2</div><div class="box purple">Router<small>private: 192.168.10.1<br>public: 15.12.3.2</small></div></div>
+        </div>
+        <div class="arrow">↕ Public Internet</div>
+        <div class="nested pub">
+          <div class="label">Campus subnet</div>
+          <div class="box outline">Campus router<small>public: 22.4.2.78</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+ 
+  <div class="card">
+    <h3>🔄 NAT <span class="term"><b>NAT</b><span>Network Address Translation</span></span></h3>
+    <p>Problem: your laptop's private IP is meaningless out on the public Internet — so how does a response ever find its way back? NAT solves this at your router:</p>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="flow-row"><div class="box outline">laptop 192.168.10.2</div><div class="arrow">→</div><div class="box purple">Router (NAT)</div><div class="arrow">→</div><div class="box coral">amazon.com</div></div>
+        <p class="caption">Router swaps the source IP for its own public IP, tags the packet with a token, and remembers "this token = my laptop's conversation."</p>
+        <div class="flow-row"><div class="box coral">amazon.com</div><div class="arrow">response →</div><div class="box purple">Router sees token, forwards</div><div class="arrow">→</div><div class="box outline">laptop</div></div>
+      </div>
+    </div>
+    <p>Attackers on the public Internet can't just guess a valid token to reach your laptop — NAT only lets <em>responses</em> to conversations <em>you</em> started back in. Devices with only a private IP are hidden from the outside world entirely.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>☁️ AWS VPC <span class="term"><b>VPC</b><span>Virtual Private Cloud</span></span></h3>
+    <p>VPC lets you build this whole networking setup virtually inside AWS: your own subnets, routing tables, NAT, and internet gateway.</p>
+    <div class="diagram">
+      <div class="nested">
+        <div class="label">VPC 10.0.0.0/16</div>
+        <div class="flow-row">
+          <div class="nested pub" style="flex:1">
+            <div class="label">Public Subnet</div>
+            <div class="box outline">EC2 (web server)<small>has a public Elastic IP</small></div>
+          </div>
+          <div class="nested priv" style="flex:1">
+            <div class="label">Private Subnet</div>
+            <div class="box outline">EC2 (internal app)<small>no public IP</small></div>
+            <div class="box gold" style="margin-top:6px;">NAT</div>
+          </div>
+        </div>
+        <div class="flow-row"><div class="box purple">🚪 Internet Gateway (IGW)</div></div>
+      </div>
+      <p class="caption">Public subnet's routing table sends internet-bound traffic → IGW directly. Private subnet's routing table sends it → NAT → IGW instead. Two subnets exist specifically because each needs its <em>own</em> routing table — routing only looks at destination, so you can't say "route differently depending on who's asking."</p>
+    </div>
+    <p><b>Rule of thumb:</b> anything the public must reach directly (a web server) → public subnet + Elastic IP. Anything internal-only that still needs outbound internet access (e.g. to fetch library updates) → private subnet behind a NAT.</p>
+  </div>
+ 
+  <div class="card">
+    <h3>🛡️ Security Groups</h3>
+    <p>VPC subnets protect you at the Network layer. <b>Security groups</b> add filtering at the Application layer — AWS's software version of a firewall — by only allowing specific ports/protocols in and out of a resource.</p>
+    <table class="pretty">
+      <tr><th>Protocol</th><th>Default Port</th></tr>
+      <tr><td>HTTP</td><td>80</td></tr>
+      <tr><td>HTTPS</td><td>443</td></tr>
+      <tr><td>SSH <span class="term"><b>SSH</b><span>Secure Shell — remote terminal access</span></span></td><td>22</td></tr>
+      <tr><td>MySQL</td><td>3306</td></tr>
+    </table>
+    <div class="diagram">
+      <div class="flow-col">
+        <div class="box outline">Web servers group<small>ports 80/443 open to the whole internet</small></div>
+        <div class="arrow">↓ only</div>
+        <div class="box outline">App servers group<small>app port open only to web servers</small></div>
+        <div class="arrow">↓ only</div>
+        <div class="box outline">Database group<small>port 3306 open only to app servers</small></div>
+      </div>
+      <p class="caption">All three still allow port 22 (SSH) — but only from the company's own corporate network, for admin access.</p>
+    </div>
+  </div>
+</section>
+ 
+</main>
+ 
+<footer>
+  made with 💜 for beginners · flowers 🌷 diamonds 💎 butterflies 🦋 sprinkled throughout
+</footer>
+ 
+<script>
+// ---- decorative sparkle / floral layer ----
+(function(){
+  var layer = document.getElementById('decorLayer');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ 
+  var flowerSVG = '<svg width="40" height="40" viewBox="0 0 40 40"><g fill="var(--pink-deep)" opacity="0.55">' +
+    '<circle cx="20" cy="10" r="7"/><circle cx="20" cy="30" r="7"/><circle cx="10" cy="20" r="7"/><circle cx="30" cy="20" r="7"/>' +
+    '</g><circle cx="20" cy="20" r="6" fill="var(--gold)"/></svg>';
+ 
+  var diamondSVG = '<svg width="30" height="30" viewBox="0 0 30 30"><polygon points="15,2 27,12 15,28 3,12" fill="var(--purple)" opacity="0.55" stroke="var(--purple-deep)" stroke-width="1"/></svg>';
+ 
+  var butterflySVG = '<svg width="42" height="34" viewBox="0 0 42 34"><g opacity="0.55">' +
+    '<ellipse cx="12" cy="12" rx="11" ry="8" fill="var(--sage)"/>' +
+    '<ellipse cx="30" cy="12" rx="11" ry="8" fill="var(--coral)"/>' +
+    '<ellipse cx="14" cy="24" rx="8" ry="6" fill="var(--sage-deep)"/>' +
+    '<ellipse cx="28" cy="24" rx="8" ry="6" fill="var(--coral-deep)"/>' +
+    '<rect x="19" y="8" width="3" height="20" rx="1.5" fill="var(--ink)"/>' +
+    '</g></svg>';
+ 
+  var shapes = [flowerSVG, diamondSVG, butterflySVG];
+  var count = 16;
+  for(var i=0;i<count;i++){
+    var el = document.createElement('div');
+    el.className = 'floatie';
+    el.innerHTML = shapes[i % shapes.length];
+    el.style.left = (Math.random()*95) + 'vw';
+    el.style.top = (Math.random()*260) + 'vh'; // spread across a tall doc since page is long
+    el.style.animationDelay = (Math.random()*6) + 's';
+    el.style.animationDuration = (10 + Math.random()*8) + 's';
+    layer.appendChild(el);
+  }
+ 
+  var sparkleCount = 40;
+  for(var j=0;j<sparkleCount;j++){
+    var s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.left = (Math.random()*100) + 'vw';
+    s.style.top = (Math.random()*300) + 'vh';
+    s.style.animationDelay = (Math.random()*3) + 's';
+    layer.appendChild(s);
+  }
+})();
+</script>
+ 
+</body>
+</html>
+ 
